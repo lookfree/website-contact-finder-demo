@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Website Contact Finder · CSV prep & cost preview | AdScope Data</title>
+<meta name="description" content="Remove duplicate website hosts, compare email filters and estimate Apify event fees. Prepare JSON in your browser without sending your list.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#112d38;font:16px/1.55 system-ui,sans-serif}header{background:#092836;color:#f6ffff;padding:25px 0 58px}main,.wrap{max-width:1110px;margin:auto;padding:0 24px}nav,.line,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{margin-bottom:40px}nav b{font-size:19px}nav b:before{content:"▂▅▇";color:#55edbe;margin-right:10px;letter-spacing:2px}nav a{color:#b5f7e2}h1{font-size:clamp(32px,5.3vw,57px);line-height:1.07;letter-spacing:-.045em;margin:8px 0 15px}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 10px}p{margin:5px 0 14px}header p{color:#cee4ed;max-width:740px}small,.hint,footer{color:#506874;font-size:14px}a{color:#126859;text-underline-offset:3px}section,aside{background:white;border:1px solid #dce5e5;border-radius:18px;padding:26px;box-shadow:0 6px 22px #0e2b3306}.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin:-30px 0 20px}.grid>*{min-width:0}.tag{font-size:12px;letter-spacing:.11em;font-weight:750;color:#10735e;text-transform:uppercase}header .tag{color:#62e9c1}label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,select,textarea,button,.btn{font:inherit;color:inherit;border-radius:9px;border:1px solid #c5d5d8;background:white;padding:10px 12px;max-width:100%}select,textarea,input:not([type=file]){width:100%}textarea,pre{font:14px/1.6 ui-monospace,monospace;resize:vertical;background:#f5f8f9}input[type=file]{font-size:13px;padding:6px}button,.btn{display:inline-block;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none}button:hover,.btn:hover{border-color:#10735e}.btn,button.primary{background:#075d50;color:white;border:1px solid #075d50}button:disabled{opacity:.5;cursor:default}.buttons{justify-content:flex-start}#stats{color:#075d50;font-size:15px;font-weight:650;margin:10px 0}.cost{margin:15px 0 12px;border-radius:12px;background:#e2f8ef;padding:15px 18px}.cost strong{font-size:34px;display:block;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.cost small{display:block;color:#245b51}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:15px}th,td{padding:12px;border-bottom:1px solid #e1ebeb}th{background:#f3f7f7;font-size:13px}td:last-child{font-weight:650;color:#526875}td.yes{color:#09604b;background:#e9fbf4}pre{padding:12px;max-height:240px;overflow:auto}summary{cursor:pointer;color:#125c53}details{margin:10px 0}#msg{color:#853610}footer{padding:24px 0 46px}.split{display:grid;grid-template-columns:2fr 1fr;gap:12px}#clean{max-height:140px;overflow:auto;overflow-wrap:anywhere;font-size:14px}#clean div{margin:5px 0}section{margin-bottom:18px}.grid section{margin:0}#sampleCost{font-weight:650;color:#116654}@media(max-width:800px){.grid{grid-template-columns:1fr}section,aside{padding:18px}main,.wrap{padding:0 14px}nav{margin-bottom:25px}table{font-size:13px}th,td{padding:8px}.split{grid-template-columns:1fr}nav a{font-size:14px}}
+@media(max-width:520px){.wrap,main{width:100%;min-width:0}nav{align-items:flex-start;flex-direction:column}h1{font-size:31px;overflow-wrap:anywhere}section,aside{min-width:0;max-width:100%}.grid{grid-template-columns:minmax(0,1fr)}.line{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.line button{justify-self:start}#file,.btn{width:100%}table{white-space:normal}th,td{overflow-wrap:anywhere}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:8px 0}td:first-child{font-weight:700}td:nth-child(3):before{content:"Source "}td:last-child{border-radius:6px}}</style></head><body>
+<header><div class="wrap"><nav><b>AdScope Data</b><a href="https://apify.com/adscope-data/website-contact-finder" target="_blank" rel="noopener noreferrer">Website Contact Finder ↗</a></nav>
+<div class="tag">Free · Browser only</div><h1>Clean your list before you pay.</h1>
+<p>Remove duplicate websites, decide which contacts count and budget a small test. Your list stays in this tab. This page makes no website checks.</p></div></header>
+<main><div class="grid"><section>
+<h2>1. Prepare your websites</h2><div class="line"><input id="file" type="file" accept=".csv,.txt,text/csv" aria-label="Load UTF-8 CSV"><button id="reset">Load sample</button></div>
+<label for="list">Paste domains or CSV with a header row</label><textarea id="list" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<div id="pick" hidden><label for="column">Website column</label><select id="column"></select></div>
+<div id="stats" role="status"></div><div id="msg" role="alert"></div><details><summary>Review rows and skipped entries</summary><div id="clean"></div></details>
+<p class="hint">The first HTTP(S) URL per host wins. We ignore www, discard query strings and fragments, and keep subdomains separate. Review shared hosting before exporting. UTF-8 CSV, up to 1 MB and 5,000 rows.</p>
+<button id="csv">Download cleaned CSV</button></section>
+<aside><h2>2. Choose what counts</h2><label for="mode">A site qualifies when it has</label><select id="mode"><option value="anyEmail">At least one email</option><option value="roleEmail">A shared team inbox</option><option value="emailOrPhone">An email or phone number</option><option value="anyContact">Any contact, including social profiles</option></select>
+<div class="split"><div><label for="tier">Apify plan</label><select id="tier"><option value="200">Free · $2 / 1,000</option><option value="180">Bronze · $1.80 / 1,000</option><option value="160">Silver · $1.60 / 1,000</option><option value="150">Gold · $1.50 / 1,000</option></select></div><div><label for="cap">Match limit</label><input type="number" id="cap" min="1" max="5000" value="10" step="1"></div></div>
+<div class="cost"><small>Estimated maximum event fees · USD</small><strong id="price" aria-live="polite"></strong><small id="math"></small></div>
+<p class="hint">Assumes one 1 GB start and up to three pages per site. A no-match run still has a start fee. The match limit can stop the run early. <a href="https://apify.com/adscope-data/website-contact-finder/pricing" target="_blank" rel="noopener noreferrer">Verify rates ↗</a></p>
+<div class="buttons"><button class="primary" id="json">Download Actor JSON</button><a href="https://apify.com/adscope-data/website-contact-finder/input" id="open" target="_blank" rel="noopener noreferrer">Open Actor ↗</a></div>
+<details><summary>Preview JSON and next steps</summary><p class="hint">Open the Actor on Apify. Paste the JSON in the Input tab in JSON mode, check the settings and fees, then start manually. View All input rows for misses on sites checked. Duplicates removed here are excluded from the run.</p><pre id="out"></pre></details>
+</aside></div>
+<section><div class="tag">Illustration · independent of your CSV</div><h2>Which sites would you pay for?</h2><p>Change the filter above to compare the same four fictional results. Each qualifying website counts once.</p>
+<div class="scroll"><table><thead><tr><th>Website</th><th>Public contact found</th><th>Source path</th><th>Website event</th></tr></thead><tbody id="demo"></tbody></table></div>
+<p id="sampleCost"></p><a class="btn" href="https://apify.com/adscope-data/website-contact-finder/examples/clean-an-event-organizer-csv-and-check-team-inboxes" target="_blank" rel="noopener noreferrer">See a prefilled Apify example ↗</a><p class="hint">Review inputs for free. Starting a run on Apify incurs usage charges. The example has its own settings.</p></section>
+<footer>Built by AdScope Data, developer of Website Contact Finder. No account, analytics or file uploads to a server on this page. Use only public business URLs you are allowed to process. Prices checked December 16, 2026.</footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sample="company,website\nAtlas,atlas.example.org\nAtlas,www.atlas.example.org/about\nVale,vale.example.org\nCove,cove.example.org\nHill,hill.example.org";
+const matches={roleEmail:[0],anyEmail:[0,1],emailOrPhone:[0,1,2],anyContact:[0,1,2,3]};
+function csv(text){
+ if(new Blob([text]).size>1000000)throw Error('Use a smaller file (1 MB maximum).');
+ text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+ if(!text)return [];
+ const first=text.split('\n')[0], sep=first.includes('\t')?'\t':first.includes(';')&&!first.includes(',')?';':',';
+ let rows=[],row=[],cell='',quoted=false,closed=false;
+ for(let i=0;i<=text.length;i++){
+  const c=text[i]??'\n';
+  if(quoted){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}continue}
+  if(c===sep||c==='\n'){row.push(cell.trim());cell='';closed=false;if(row.length>250)throw Error('Too many columns.');if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[];if(rows.length>5001)throw Error('Use up to 5,000 data rows.')}continue}
+  if(c==='"'&&!cell.trim()&&!closed){quoted=true;cell='';continue}
+  if(closed&&!/\s/.test(c))throw Error('Check CSV quotation marks.');
+  cell+=c;
+ }
+ if(quoted)throw Error('Unclosed CSV quotation mark.');
+ return rows;
+}
+function website(s){
+ if(!s||/[\s\\]/.test(s)||s.length>2048||/^[=+@-]/.test(s)||s.startsWith('//'))return null;
+ try{
+ const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s);
+ const host=u.hostname.replace(/\.$/,'').replace(/^www\./,'');
+ if(u.username||u.password||u.port||!host.includes('.')||!host.split('.').every(p=>/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(p))||!/[a-z]/.test(host.split('.').pop())||/\.(local|localhost|internal|invalid|test|lan|home|arpa)$/.test(host))return null;
+ u.search='';u.hash='';return [host,u.href];
+ }catch{return null}
+}
+function group(rows,col){
+ let urls=[],seen=new Set(),report=[],duplicates=0,invalid=0;
+ for(const row of rows){
+ const hit=website(row[col]);
+ if(!hit){report.push("Skipped · missing or invalid URL");invalid++}
+ else if(seen.has(hit[0])){report.push("Duplicate · "+hit[0]);duplicates++}
+ else{seen.add(hit[0]);urls.push(hit[1]);report.push("Keep · "+hit[1])}
+ }
+ return {urls,report,duplicates,invalid}
+}
+const usd=v=>'$'+(v/100000).toFixed(5);
+let rows=[],urls=[];
+function update(){
+ const mode=$('mode').value,rate=Number($('tier').value),limit=Number($('cap').value);
+ const n=Number.isInteger(limit)&&limit>0&&limit<=5000?Math.min(limit,urls.length):0;
+ $('price').textContent=n?usd(5+n*rate):'—';
+ $('math').textContent=n?'1 start ($0.00005) + up to '+n+' matches × '+usd(rate):urls.length?'Set a whole-number limit from 1 to 5,000.':'Add valid websites to preview.';
+ $('csv').disabled=!urls.length;$('json').disabled=!n;
+ $('out').textContent=n?JSON.stringify({websites:urls,emailMode:mode,onlyWithContacts:false,deduplicateDomains:true,maxResults:n,maxPagesPerSite:3,maxTotalPages:urls.length*3,maxRenderedPagesPerSite:0,maxSocialProfilesPerSite:0,maxEmployeesPerSite:0,respectRobotsTxt:true},null,2):'';
+ $('demo').replaceChildren();
+ const examples=[['atlas.example.org','press@atlas.example.org','/press'],['vale.example.org','j.vale@vale.example.org','/team'],['cove.example.org','Phone only','/contact'],['hill.example.org','Social profile only','/about']];
+ examples.forEach((r,i)=>{let yes=matches[mode].includes(i);let tr=$('demo').insertRow();for(let v of r)tr.insertCell().textContent=v;let td=tr.insertCell();td.textContent=yes?'1 · Counts':'0 · Skipped';if(yes)td.className='yes'});
+ const k=matches[mode].length;$('sampleCost').textContent=k+' of 4 sites count · '+usd(5+rate*k)+' with one 1 GB start, before any match limit.';
+}
+function render(){
+ let g=group(rows,Number($('column').value||0));urls=g.urls;
+ $('stats').textContent=rows.length+' rows · '+urls.length+' unique · '+g.duplicates+' duplicate · '+g.invalid+' skipped';
+ $('clean').replaceChildren();g.report.forEach((s,i)=>{const div=document.createElement('div');div.textContent=(i+1)+' · '+s;$('clean').append(div)});update();
+}
+function parse(){
+ rows=[];$('pick').hidden=true;$('column').replaceChildren();$('msg').textContent='';
+ try{
+ let data=csv($('list').value),head=data[0]||[];
+ let idx=head.findIndex(x=>/^(website|url|domain|host|site|companywebsite|companyurl|websiteurl|organizerwebsite|网址|网站|官网|域名)$/i.test(x.replace(/[ _-]/g,'')));
+ if(head.length>1||idx>=0){
+ if(idx<0&&head.some(website))throw Error('For multiple columns, include a header row.');
+ $('pick').hidden=false;data.shift();head.forEach((v,i)=>$('column').add(new Option(v||'Column '+(i+1),i)));$('column').value=String(Math.max(0,idx));
+ }
+ if(data.length>5000)throw Error('Use up to 5,000 rows.');
+ rows=data;
+ }catch(e){$('msg').textContent=e.message}render()
+}
+function download(name,body,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('json').onclick=()=>download('contact-input.json',$('out').textContent,'application/json');
+$('csv').onclick=()=>download('clean-websites.csv','website\r\n'+urls.map(x=>'"'+x.replaceAll('"','""')+'"').join('\r\n'),'text/csv');
+$('mode').onchange=$('tier').onchange=$('cap').oninput=update;
+$('column').onchange=render;
+let revision=0;
+$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;let r=++revision;$('list').value='';parse();try{if(f.size>1000000)throw Error('Use a file below 1 MB.');const str=await f.text();if(r!==revision)return;$('list').value=str;parse()}catch(e){if(r===revision)$('msg').textContent=e.message}};
+$('list').oninput=()=>{revision++;$('file').value='';parse()};
+$('reset').onclick=()=>{revision++;$('file').value='';$('list').value=sample;parse()};$('reset').onclick();
+</script></body></html>
